@@ -1,76 +1,145 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE-edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Complete Responsive Personal Portfolio Website HTML CSS JavaScript | Kiki Imut</title>
-    <link rel="stylesheet" href="css/style.css">
+    <title>Kalkulator Rezkiany Marzuki</title>
+    <style>
+        /* CSS - Desain Tampilan */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
 
-    <!-- box icons -->
-     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel="stylesheet">
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(45deg, #6a11cb, #2575fc);
+        }
 
+        .calculator {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            width: 320px;
+        }
+
+        h2 {
+            color: white;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.2);
+        }
+
+        #display {
+            width: 100%;
+            height: 60px;
+            font-size: 2rem;
+            text-align: right;
+            margin-bottom: 20px;
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        button {
+            padding: 15px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        button.operator {
+            background: rgba(255, 165, 0, 0.7);
+        }
+
+        button.equal {
+            background: #4caf50;
+            grid-column: span 2;
+        }
+
+        button.clear {
+            background: #f44336;
+            grid-column: span 2;
+        }
+    </style>
 </head>
 <body>
-    <!--header design-->
-    <header class="header">
-        <a href="#" class="logo">Kiki.</a>
 
-        <div class="bx bx-menu" id="menu-icon"></div>
-
-        <nav class="navbar">
-            <a href="#home" class="active">Home</a>
-            <a href="#about">About</a>
-            <a href="#education">Education</a>
-            <a href="#skills">Skills</a>
-            <a href="#contact">Contact</a>
-
-        </nav>
-    </header>
-
-    <!--home section design-->
-    <section class="home" id="home">
-        <div class="home-content">
-            <h1>Hi, I'm <span>Rezkiany Marzuki</span></h1>
-        <div class="text-animate">
-            <h3>Elementary School ICT Teacher</h3>
+    <div class="calculator">
+        <h2>Kalkulator <br> Rezkiany Marzuki</h2>
+        <input type="text" id="display" disabled>
+        <div class="buttons">
+            <button class="clear" onclick="clearDisplay()">C</button>
+            <button class="operator" onclick="appendToDisplay('/')">/</button>
+            <button class="operator" onclick="appendToDisplay('*')">x</button>
+            
+            <button onclick="appendToDisplay('7')">7</button>
+            <button onclick="appendToDisplay('8')">8</button>
+            <button onclick="appendToDisplay('9')">9</button>
+            <button class="operator" onclick="appendToDisplay('-')">-</button>
+            
+            <button onclick="appendToDisplay('4')">4</button>
+            <button onclick="appendToDisplay('5')">5</button>
+            <button onclick="appendToDisplay('6')">6</button>
+            <button class="operator" onclick="appendToDisplay('+')">+</button>
+            
+            <button onclick="appendToDisplay('1')">1</button>
+            <button onclick="appendToDisplay('2')">2</button>
+            <button onclick="appendToDisplay('3')">3</button>
+            <button onclick="appendToDisplay('.')">.</button>
+            
+            <button onclick="appendToDisplay('0')">0</button>
+            <button class="equal" onclick="calculate()">=</button>
         </div>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Deserunt voluptates earum placeat culpa quae. Deleniti error optio, necessitatibus quisquam in commodi quis iste a suscipit alias temporibus expedita. Aliquid, explicabo?</p>
+    </div>
 
-        <div class="btn-box">
-            <a href="#" class="btn">Hire me dong</a>
-            <a href="#" class="btn">Let's Talk yuk</a>
-        </div>
-        </div>
+    <script>
+        // JavaScript - Logika Kalkulator
+        const display = document.getElementById('display');
 
-        <div class="home-sci">
-            <a href="#"><i class='bx bxl-facebook'></i></a>
-            <a href="#"><i class='bx bxl-twitter'></i></a>
-            <a href="#"><i class='bx bxl-linkedin'></i></a>
+        function appendToDisplay(input) {
+            display.value += input;
+        }
 
-        </div>
-        <div class="home-imgHover"></div>
-    </section>
-    <!--about section design-->
-    <section class="about" id="about">
-        <h2 class="heading">About <span>Me</span></h2>
+        function clearDisplay() {
+            display.value = "";
+        }
 
-        <div class="about-img">
-            <img src="images/qq1.png" alt="">
-            <span class="circle-spin"></span>
-        </div>
+        function calculate() {
+            try {
+                // Menggunakan fungsi eval() untuk menghitung string matematika
+                display.value = eval(display.value);
+            } catch (error) {
+                display.value = "Error";
+                setTimeout(clearDisplay, 1500); // Reset otomatis jika error
+            }
+        }
+    </script>
 
-        <div class="about-conten">
-            <h3> Frontend Developer!</h3>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Unde obcaecati hic quasi consequuntur minus! Quaerat asperiores iusto vero non, officiis esse. Dolorem repellat nam excepturi ab alias eveniet aliquid dolorum?</p>
-            <div class="btn-box btns">
-                <a href="#" class="btn">Read More</a>
-            </div>
-        </div>
-
-    </section>
-
-    <script src="js/script.js"></script>
-    
 </body>
 </html>
